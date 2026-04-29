@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rikkala Sumana Sree Reddy | IT Operations Analyst & NOC Expert</title>
+    <meta name="description"
+        content="Portfolio of Rikkala Sumana Sree Reddy - IT Operations Analyst specializing in NOC Monitoring, Incident Coordination, and Power BI Dashboarding.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- FontAwesome for Brand Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+
+    <!-- Chart.js for Interactive Demos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1', // indigo-500
+                        secondary: '#22d3ee', // cyan-400
+                        dark: '#030712',
+                        accent: '#f472b6', // pink-400
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #6366f1, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-mesh {
+            background-image: radial-gradient(at 0% 0%, hsla(242, 85%, 60%, 0.15) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(188, 85%, 60%, 0.15) 0, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(242, 85%, 60%, 0.1) 0, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(188, 85%, 60%, 0.1) 0, transparent 50%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .animate-ticker {
+            animation: ticker 30s linear infinite;
+        }
+
+        /* Flip Card CSS */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner,
+        .flip-card.active .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            overflow: hidden;
+        }
+
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #mobile-menu.active {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-link {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        #mobile-menu.active .mobile-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Adjustments */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+                line-height: 1.2 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-gray-200 font-sans selection:bg-primary/30 selection:text-white">
+
+    <!-- Background Mesh -->
+    <div class="fixed inset-0 bg-mesh pointer-events-none -z-10"></div>
+
+    <!-- Live System Ticker -->
+    <div
+        class="fixed top-0 left-0 right-0 z-[60] bg-primary/10 backdrop-blur-md border-b border-white/5 py-1.5 overflow-hidden hidden">
+        <div
+            class="flex whitespace-nowrap animate-ticker text-[10px] font-bold tracking-[0.2em] uppercase text-primary/80">
+            <span class="mx-8 flex items-center gap-2"><span
+                    class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> System Status: Optimal</span>
+            <span class="mx-8 text-secondary" id="noc-clock">NOC Clock: --:--:--</span>
+            <span class="mx-8">Uptime: 99.98%</span>
+            <span class="mx-8 text-secondary">Active Alerts: 0 Critical</span>
+            <span class="mx-8">NOC Region: Hyderabad Hub</span>
+            <span class="mx-8 text-secondary">SLA Compliance: 100%</span>
+            <!-- Repeat for seamless loop -->
+            <span class="mx-8 flex items-center gap-2"><span
+                    class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> System Status: Optimal</span>
+            <span class="mx-8 text-secondary" id="noc-clock-repeat">NOC Clock: --:--:--</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-4 md:top-10 left-0 right-0 z-50 px-4 md:px-6">
+        <div class="max-w-5xl mx-auto flex items-center justify-between glass px-4 md:px-6 py-3 rounded-full relative">
+            <a href="#"
+                class="text-lg md:text-xl font-bold tracking-tighter text-gradient truncate max-w-[180px] sm:max-w-none">
+                Sumana Sree Reddy
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-primary transition-colors">About</a>
+                <a href="#project" class="hover:text-primary transition-colors">Project</a>
+                <a href="#skills" class="hover:text-primary transition-colors">Skills</a>
+                <a href="#certifications" class="hover:text-primary transition-colors">Certifications</a>
+                <a href="#experience" class="hover:text-primary transition-colors">Experience</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#contact"
+                    class="hidden sm:block bg-primary hover:bg-primary/80 text-white px-5 py-2 rounded-full text-sm font-medium transition-all transform hover:scale-105">
+                    Get in Touch
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="menu-toggle"
+                    class="md:hidden glass w-10 h-10 rounded-full flex items-center justify-center text-primary">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 z-[60] md:hidden">
+            <div class="absolute inset-0 bg-dark/95 backdrop-blur-xl flex flex-col justify-center p-12">
+                <!-- Close Button -->
+                <button id="menu-close"
+                    class="absolute top-8 right-8 glass w-12 h-12 rounded-full flex items-center justify-center text-primary">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+
+                <div class="space-y-8">
+                    <a href="#about" class="mobile-link block text-3xl font-bold hover:text-primary transition-colors"
+                        style="transition-delay: 0.1s;">About</a>
+                    <a href="#project" class="mobile-link block text-3xl font-bold hover:text-primary transition-colors"
+                        style="transition-delay: 0.2s;">Featured Project</a>
+                    <a href="#skills" class="mobile-link block text-3xl font-bold hover:text-primary transition-colors"
+                        style="transition-delay: 0.3s;">Skills</a>
+                    <a href="#certifications"
+                        class="mobile-link block text-3xl font-bold hover:text-primary transition-colors"
+                        style="transition-delay: 0.4s;">Certifications</a>
+                    <a href="#experience"
+                        class="mobile-link block text-3xl font-bold hover:text-primary transition-colors"
+                        style="transition-delay: 0.5s;">Experience</a>
+                    <a href="#contact" class="mobile-link block text-3xl font-bold text-primary"
+                        style="transition-delay: 0.6s;">Get in Touch</a>
+                </div>
+
+                <div class="mt-16 pt-8 border-t border-white/5 mobile-link" style="transition-delay: 0.7s;">
+                    <p class="text-gray-500 text-sm mb-4 uppercase tracking-widest font-bold">Connect</p>
+                    <div class="flex gap-6">
+                        <a href="https://www.linkedin.com/in/rikkala-sumana-sree-reddy-740b2b3a7" target="_blank"
+                            class="text-gray-400 hover:text-primary"><i class="fa-brands fa-linkedin text-2xl"></i></a>
+                        <a href="https://github.com/RikkalaSumanaSree" target="_blank"
+                            class="text-gray-400 hover:text-primary"><i class="fa-brands fa-github text-2xl"></i></a>
+                        <a href="mailto:Sumanasreereddy999@gmail.com" class="text-gray-400 hover:text-primary"><i
+                                data-lucide="mail" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center pt-32 pb-20 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-20" data-aos="fade-up">
+            <!-- Profile Picture Section -->
+            <div class="relative group order-first lg:order-last">
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-[3rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+                </div>
+                <div
+                    class="relative w-48 h-48 md:w-64 md:h-64 rounded-[3rem] overflow-hidden shadow-2xl glass border border-white/10">
+                    <img src="profile.jpg" alt="Rikkala Sumana Sree Reddy"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105">
+                    <!-- Swap the 'src' above with your local path (e.g., assets/profile.jpg) -->
+                </div>
+            </div>
+
+            <!-- Hero Text Section -->
+            <div class="flex-1 text-center lg:text-left">
+                <span
+                    class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-widest text-primary uppercase glass rounded-full border border-primary/20">
+                    IT Operations & Monitoring
+                </span>
+                <h1
+                    class="hero-title text-3xl md:text-5xl lg:text-7xl font-extrabold mb-8 tracking-tight leading-[1.1] font-display">
+                    Optimizing IT <span class="text-gradient">Operations</span> <br class="hidden lg:block" />
+                    Through Data & Precision
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-12 max-w-2xl lg:mx-0 leading-relaxed font-sans">
+                    Senior IT Operations Analyst with 4+ years of expertise in enterprise NOC monitoring,
+                    incident coordination, and building high-impact Power BI dashboards.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4">
+                    <a href="#project"
+                        class="w-full sm:w-auto px-8 py-4 bg-white text-dark font-bold rounded-xl hover:bg-gray-200 transition-all transform hover:-translate-y-1">
+                        View Featured Project
+                    </a>
+                    <a href="#experience"
+                        class="w-full sm:w-auto px-8 py-4 glass text-white font-bold rounded-xl hover:bg-white/5 transition-all transform hover:-translate-y-1">
+                        See Experience
+                    </a>
+                    <a href="https://wilpbitspilaniacin0-my.sharepoint.com/personal/2021wa86750_wilp_bits-pilani_ac_in/Documents/Microsoft%20Teams%20Chat%20Files/Rikkala%20Sumana%20Sree-Senior%20Project%20Engineer%20-%204+years.docx?web=1"
+                        target="_blank" rel="noopener noreferrer"
+                        class="w-full sm:w-auto px-6 py-4 text-primary font-bold hover:text-secondary transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i> View / Download CV
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Background Element -->
+        <div
+            class="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse-slow">
+        </div>
+        <div class="absolute top-[10%] right-[-5%] w-80 h-80 bg-secondary/20 rounded-full blur-[100px] animate-pulse-slow"
+            style="animation-delay: 1.5s;"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 md:py-24 px-6">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">About Me</h2>
+                <div class="space-y-4 text-gray-400 leading-relaxed text-lg">
+                    <p>
+                        I am Rikkala Sumana Sree Reddy, an IT Operations Analyst with 4+ years of experience in
+                        enterprise IT operations.
+                        My focus is on ensuring 99.9% uptime through proactive ServiceNow dashboard monitoring, incident
+                        acknowledgment,
+                        and rapid coordination with support teams in high-pressure 24/7 NOC environments.
+                    </p>
+                    <p>
+                        Beyond routine operations, I specialize in transforming raw operational data into actionable
+                        insights
+                        using Power BI. I have hands-on experience building custom dashboards from scratch that track
+                        incident trends,
+                        SLA compliance, and CMDB health. I also develop basic PowerShell scripts to automate monitoring
+                        and
+                        operational tasks, reducing manual overhead.
+                    </p>
+                    <p>
+                        I am also exploring the intersection of AI Governance.
+                    </p>
+                </div>
+                <div class="mt-10" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-6 text-white flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-primary"></i> Key Competencies
+                    </h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>ServiceNow Monitoring & Incident Acknowledgment</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>NOC Operations & SLA Tracking (24/7)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>Alert Triage, Escalation & Coordination</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>SQL (L1) Querying & Reporting</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>Power BI Dashboard Development</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>Ticket Lifecycle Management (Remedy/ServiceNow)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>Runbook, SOP & RCA Documentation</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                            <span>Stakeholder Updates & Communication</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-12 flex flex-wrap gap-4">
+                    <div class="flex items-center gap-2 glass px-4 py-2 rounded-lg">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i>
+                        <span class="text-sm">Hyderabad, India</span>
+                    </div>
+                    <div class="flex items-center gap-2 glass px-4 py-2 rounded-lg">
+                        <i data-lucide="mail" class="w-4 h-4 text-primary"></i>
+                        <span class="text-sm">Sumanasreereddy999@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <span class="block text-4xl font-bold text-white mb-2">4+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500">Years Experience</span>
+                </div>
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <span class="block text-4xl font-bold text-white mb-2">40+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500">Managed Automated Patching
+                        Schedules</span>
+                </div>
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <span class="block text-4xl font-bold text-white mb-2">24/7</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500">NOC Operations</span>
+                </div>
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <span class="block text-4xl font-bold text-white mb-2">L1+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500">Automation Skills</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Project Section -->
+    <section id="project" class="py-12 md:py-24 px-6 bg-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 text-center" data-aos="fade-up">
+                <h2 class="text-2xl font-bold mb-2">Featured Work</h2>
+                <p class="text-gray-400">Deep dive into a high-impact operational project.</p>
+            </div>
+
+            <div class="glass-card rounded-[2rem] overflow-hidden grid lg:grid-cols-12 gap-0 group" data-aos="zoom-in">
+                <div class="lg:col-span-7 relative overflow-hidden bg-dark/50">
+                    <!-- Image Preview -->
+                    <div id="project-image" class="w-full h-full">
+                        <img src="project-preview.png" alt="NOC Dashboard Preview"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-dark/80 to-transparent flex items-end p-8 md:p-12">
+                            <div class="flex gap-4">
+                                <span class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">POWER
+                                    BI</span>
+                                <span
+                                    class="px-3 py-1 bg-secondary text-dark text-xs font-bold rounded-full">OPERATIONS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Live Chart Preview (Hidden by default) -->
+                    <div id="project-chart" class="hidden w-full h-full p-8 flex flex-col justify-center">
+                        <h4 class="text-sm font-bold text-primary mb-4 uppercase tracking-widest">Live Operations Mockup
+                        </h4>
+                        <canvas id="operationsChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 p-5 md:p-8 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold mb-3">Unified NOC Operations Dashboard</h3>
+                    <p class="text-gray-400 mb-5 leading-relaxed text-sm">
+                        Designed and developed a comprehensive Power BI dashboard suite from scratch for Optum.
+                        It tracks incident trends, alert volumes, and real-time SLA compliance across complex
+                        infrastructure environments.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-secondary mt-1"></i>
+                            <span>Built NOC dashboard, Prohance dashboard, CMDB cleanup dashboard, all training data
+                                dashboard and RU data dashboard.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-secondary mt-1"></i>
+                            <span>Refreshed and maintained dashboards for ongoing operational review and
+                                reporting.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-secondary mt-1"></i>
+                            <span>Supported management with daily, weekly, and monthly operational reports.</span>
+                        </li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="toggleProjectPreview()" id="toggle-btn"
+                            class="px-6 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/80 transition-colors hidden items-center gap-2">
+                            <i data-lucide="line-chart" class="w-4 h-4"></i>
+                            <span>Live Preview</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-12 md:py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4" data-aos="fade-up">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Technical Skills</h2>
+                    <p class="text-gray-400">Core competencies that drive operational excellence.</p>
+                </div>
+                <div class="text-right">
+                    <a href="#certifications"
+                        class="text-primary hover:text-secondary transition-colors font-bold flex items-center gap-2 justify-end">
+                        View Official Certifications <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Monitoring & Event Tools -->
+                <div class="glass-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="monitor" class="w-6 h-6 text-primary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Monitoring & Event</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>ServiceNow</li>
+                        <li>SolarWinds</li>
+                        <li>IBM Netcool</li>
+                        <li>Moogsoft</li>
+                    </ul>
+                </div>
+
+                <!-- Reporting & Analytics -->
+                <div class="glass-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-secondary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Reporting & Analytics</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Power BI (Custom Development)</li>
+                        <li>Microsoft Excel</li>
+                        <li>Microsoft PowerPoint</li>
+                        <li>Operational Presentations</li>
+                    </ul>
+                </div>
+
+                <!-- Automation & Scripting -->
+                <div class="glass-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-indigo-400/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="terminal" class="w-6 h-6 text-indigo-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Automation & Scripting</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>PowerShell (L1 Monitoring Scripts)</li>
+                        <li>Ayehu NG (Ticket Automation)</li>
+                        <li>Workflow Optimization</li>
+                        <li>Script-based Validation</li>
+                    </ul>
+                </div>
+
+                <!-- Incident & ITSM Tools -->
+                <div class="glass-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-pink-400/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="settings" class="w-6 h-6 text-pink-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Incident & ITSM</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>ServiceNow</li>
+                        <li>Remedy Force</li>
+                        <li>Incident Lifecycle</li>
+                        <li>SLA Tracking</li>
+                    </ul>
+                </div>
+
+                <!-- Administration -->
+                <div class="glass-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-12 h-12 bg-emerald-400/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="database" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Administration</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Data Validation</li>
+                        <li>Querying & Reporting</li>
+                        <li>Basic DB Monitoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-12 md:py-24 px-6 bg-white/5 border-t border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center" data-aos="fade-up">Professional Certifications</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Power BI Flip Card -->
+                <div class="flip-card h-[380px] md:h-72" onclick="this.classList.toggle('active')" data-aos="fade-up">
+                    <div class="flip-card-inner">
+                        <!-- Front Side -->
+                        <div
+                            class="flip-card-front glass p-6 md:p-8 border border-primary/20 flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 md:gap-6 group hover:border-primary/50 transition-all">
+                            <div
+                                class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-lg shadow-primary/20">
+                                <i data-lucide="award" class="w-10 h-10 text-primary"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold text-white mb-2">Power BI Data Analyst</h3>
+                                <p class="text-sm text-gray-400">Official Microsoft Associate Certification proving
+                                    expert-level data modeling and visualization.</p>
+                                <span
+                                    class="inline-flex items-center gap-2 text-[10px] font-bold text-primary uppercase tracking-widest mt-4 bg-primary/10 px-2 py-1 rounded-full">
+                                    <i data-lucide="eye" class="w-3 h-3"></i> View Certificate
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Back Side -->
+                        <div
+                            class="flip-card-back bg-dark/80 backdrop-blur-xl border border-primary/20 p-2 overflow-hidden">
+                            <img src="powerbi-cert.jpeg" alt="Power BI Certificate"
+                                class="w-full h-full object-contain rounded-xl shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Azure Flip Card -->
+                <div class="flip-card h-[380px] md:h-72" onclick="this.classList.toggle('active')" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div class="flip-card-inner">
+                        <!-- Front Side -->
+                        <div
+                            class="flip-card-front glass p-6 md:p-8 border border-secondary/20 flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 md:gap-6 group hover:border-secondary/50 transition-all">
+                            <div
+                                class="w-20 h-20 bg-secondary/10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-lg shadow-secondary/20">
+                                <i data-lucide="cloud" class="w-10 h-10 text-secondary"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold text-white mb-2">Azure Administrator</h3>
+                                <p class="text-sm text-gray-400">Infrastructure management, security, and governance
+                                    validation in Microsoft Azure.</p>
+                                <span
+                                    class="inline-flex items-center gap-2 text-[10px] font-bold text-secondary uppercase tracking-widest mt-4 bg-secondary/10 px-2 py-1 rounded-full">
+                                    <i data-lucide="eye" class="w-3 h-3"></i> View Certificate
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Back Side -->
+                        <div class="flip-card-back bg-dark/80 backdrop-blur-xl border border-secondary/20 p-1">
+                            <iframe src="TCA GIS-Cloud-Cloud Azure Admin-L1.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                                class="w-full h-full border-none rounded-xl bg-white"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AWS Flip Card -->
+                <div class="flip-card h-[380px] md:h-72" onclick="this.classList.toggle('active')" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div class="flip-card-inner">
+                        <!-- Front Side -->
+                        <div
+                            class="flip-card-front glass p-6 md:p-8 border border-orange-400/20 flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 md:gap-6 group hover:border-orange-400/50 transition-all">
+                            <div
+                                class="w-20 h-20 bg-orange-400/10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-lg shadow-orange-400/20">
+                                <i data-lucide="server" class="w-10 h-10 text-orange-400"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold text-white mb-2">AWS Cloud Practitioner</h3>
+                                <p class="text-sm text-gray-400">Foundational knowledge of AWS services, security,
+                                    architecture, and pricing.</p>
+                                <span
+                                    class="inline-flex items-center gap-2 text-[10px] font-bold text-orange-400 uppercase tracking-widest mt-4 bg-orange-400/10 px-2 py-1 rounded-full">
+                                    <i data-lucide="eye" class="w-3 h-3"></i> View Certificate
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Back Side -->
+                        <div class="flip-card-back bg-dark/80 backdrop-blur-xl border border-orange-400/20 p-1">
+                            <iframe src="Cloud-AWS Certified Cloud Practitioner-L1.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                                class="w-full h-full border-none rounded-xl bg-white"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generative AI Flip Card -->
+                <div class="flip-card h-[380px] md:h-72" onclick="this.classList.toggle('active')" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <div class="flip-card-inner">
+                        <!-- Front Side -->
+                        <div
+                            class="flip-card-front glass p-6 md:p-8 border border-purple-400/20 flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 md:gap-6 group hover:border-purple-400/50 transition-all">
+                            <div
+                                class="w-20 h-20 bg-purple-400/10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-lg shadow-purple-400/20">
+                                <i data-lucide="cpu" class="w-10 h-10 text-purple-400"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold text-white mb-2">Generative AI Fundamentals</h3>
+                                <p class="text-sm text-gray-400">Expertise in GenAI fundamentals and responsible usage
+                                    implementation at Wipro.</p>
+                                <span
+                                    class="inline-flex items-center gap-2 text-[10px] font-bold text-purple-400 uppercase tracking-widest mt-4 bg-purple-400/10 px-2 py-1 rounded-full">
+                                    <i data-lucide="eye" class="w-3 h-3"></i> View Certificate
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Back Side -->
+                        <div class="flip-card-back bg-dark/80 backdrop-blur-xl border border-purple-400/20 p-1">
+                            <iframe
+                                src="AI-Generative AI Fundamentals and Responsible Usage at Wipro.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                                class="w-full h-full border-none rounded-xl bg-white"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 px-6 bg-white/5">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center" data-aos="fade-up">Professional Journey</h2>
+
+            <div class="space-y-12">
+                <!-- Wipro -->
+                <div class="relative pl-8 border-l-2 border-primary/30" data-aos="fade-left">
+                    <div class="absolute w-4 h-4 bg-primary rounded-full -left-[9px] top-0 border-4 border-dark"></div>
+                    <div class="mb-6">
+                        <span class="text-primary font-bold text-sm uppercase tracking-widest">Nov 2021 – Present</span>
+                        <h3 class="text-3xl font-bold mt-2">IT Operations & NOC Administrator</h3>
+                        <p class="text-gray-400 font-medium">Wipro Limited — Hyderabad, India | <span
+                                class="text-secondary">Client: Optum (CHC)</span></p>
+                    </div>
+
+                    <div class="grid gap-6">
+                        <!-- NOC Monitoring -->
+                        <div class="glass-card p-6 rounded-2xl border-white/5">
+                            <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                                <i data-lucide="monitor" class="w-4 h-4 text-primary"></i> NOC Monitoring & Incident
+                                Handling
+                            </h4>
+                            <ul class="space-y-2 text-gray-400 text-xs sm:text-sm leading-relaxed">
+                                <li>• Monitored ServiceNow dashboards to track infrastructure and application alerts.
+                                </li>
+                                <li>• Acknowledged incidents and ensured timely communication with relevant support
+                                    teams.</li>
+                                <li>• Worked in 24/7 NOC shifts, following defined SLA, priority, and escalation
+                                    procedures.</li>
+                                <li>• Maintained clear and timely incident updates to ensure smooth coordination.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Alert Triage -->
+                        <div class="glass-card p-6 rounded-2xl border-white/5">
+                            <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                                <i data-lucide="filter" class="w-4 h-4 text-secondary"></i> Alert Triage & Incident
+                                Coordination (ATR)
+                            </h4>
+                            <ul class="space-y-2 text-gray-400 text-xs sm:text-sm leading-relaxed">
+                                <li>• Performed first-level analysis and triage of alerts generated from monitoring
+                                    tools.</li>
+                                <li>• Reviewed alerts from IBM Netcool and Moogsoft for correlation and noise reduction.
+                                </li>
+                                <li>• Coordinated with application, infrastructure, and network teams for issue
+                                    handling.</li>
+                                <li>• Ensured correct ticket assignment and follow-up until resolution.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Power BI -->
+                        <div class="glass-card p-6 rounded-2xl border-white/5">
+                            <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                                <i data-lucide="pie-chart" class="w-4 h-4 text-accent"></i> Power BI Reporting &
+                                Dashboards
+                            </h4>
+                            <ul class="space-y-2 text-gray-400 text-xs sm:text-sm leading-relaxed">
+                                <li>• Designed and developed Power BI dashboards from scratch based on project
+                                    requirements.</li>
+                                <li>• Built: <span class="text-secondary">NOC, Prohance, CMDB Cleanup, Training Data,
+                                        and RU Data dashboards.</span></li>
+                                <li>• Refreshed and maintained dashboards for ongoing operational review.</li>
+                                <li>• Supported management with daily, weekly, and monthly operational reports.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Automation -->
+                        <div class="glass-card p-6 rounded-2xl border-white/5">
+                            <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                                <i data-lucide="zap" class="w-4 h-4 text-yellow-400"></i> Automation & Scripting Support
+                            </h4>
+                            <ul class="space-y-2 text-gray-400 text-xs sm:text-sm leading-relaxed">
+                                <li>• Developed PowerShell scripts for basic monitoring (disk usage, CPU, memory,
+                                    uptime).</li>
+                                <li>• Supported Ayehu NG automation workflows and ticket closure tasks.</li>
+                                <li>• Validated post-patch outcomes across Windows/Linux/Hypervisor (40+ schedules).
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Documentation -->
+                        <div class="glass-card p-6 rounded-2xl border-white/5">
+                            <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                                <i data-lucide="file-text" class="w-4 h-4 text-indigo-400"></i> Documentation & RCA
+                                Support
+                            </h4>
+                            <ul class="space-y-2 text-gray-400 text-xs sm:text-sm leading-relaxed">
+                                <li>• Updated incident timelines and work notes in ServiceNow.</li>
+                                <li>• Assisted in RCA documentation with critical incident data and observations.</li>
+                                <li>• Maintained runbooks and SOPs for recurring incident scenarios.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="relative pl-8 border-l-2 border-secondary/30" data-aos="fade-left" data-aos-delay="100">
+                    <div class="absolute w-4 h-4 bg-secondary rounded-full -left-[9px] top-0 border-4 border-dark">
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-secondary font-bold text-sm uppercase tracking-widest">2021 – 2025</span>
+                        <h3 class="text-2xl font-bold mt-2">MTech – Computing Systems & Infrastructure</h3>
+                        <p class="text-gray-400 font-medium">BITS Pilani, WILP</p>
+                    </div>
+                </div>
+
+                <!-- B.Sc -->
+                <div class="relative pl-8 border-l-2 border-gray-600" data-aos="fade-left" data-aos-delay="200">
+                    <div class="absolute w-4 h-4 bg-gray-600 rounded-full -left-[9px] top-0 border-4 border-dark"></div>
+                    <div class="mb-4">
+                        <span class="text-gray-500 font-bold text-sm uppercase tracking-widest">2018 – 2021</span>
+                        <h3 class="text-2xl font-bold mt-2">B.Sc. – Computer Science</h3>
+                        <p class="text-gray-400 font-medium">Little Flower Degree College</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Governance Section -->
+    <section class="py-24 px-6 overflow-hidden relative hidden">
+        <div class="max-w-6xl mx-auto glass p-10 md:p-20 rounded-[3rem] relative z-10" data-aos="zoom-out">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-primary font-bold text-sm uppercase tracking-widest mb-4 block">Future
+                        Outlook</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8">Bridging IT Ops with <span class="text-gradient">AI
+                            Governance</span></h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                        As infrastructure evolves, I am specializing in **AI Compliance and Risk Management**.
+                        My focus is on ensuring that automated operations and AI deployments remain transparent,
+                        accountable, and aligned with global safety standards.
+                    </p>
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-4 group">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-primary"></i>
+                            </div>
+                            <span class="text-gray-300 font-medium">NIST AI Risk Management Framework</span>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+                                <i data-lucide="file-text" class="w-5 h-5 text-secondary"></i>
+                            </div>
+                            <span class="text-gray-300 font-medium">ISO/IEC 42001 Standard Mastery</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/RikkalaSumanaSree"
+                        class="inline-flex items-center gap-2 text-primary font-bold hover:underline hidden">
+                        Explore my AI Research <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-4 relative">
+                    <div
+                        class="p-6 glass-card rounded-2xl border-primary/20 transform hover:-rotate-2 transition-transform">
+                        <h4 class="font-bold text-white mb-2">Ethics</h4>
+                        <p class="text-xs text-gray-500">Implementing bias-detection in automated ticketing.</p>
+                    </div>
+                    <div
+                        class="p-6 glass-card rounded-2xl border-secondary/20 translate-y-8 transform hover:rotate-2 transition-transform">
+                        <h4 class="font-bold text-white mb-2">Safety</h4>
+                        <p class="text-xs text-gray-500">Drill-down protocols for AI-driven NOC alerts.</p>
+                    </div>
+                    <div
+                        class="p-6 glass-card rounded-2xl border-indigo-500/20 transform hover:rotate-2 transition-transform">
+                        <h4 class="font-bold text-white mb-2">Transparency</h4>
+                        <p class="text-xs text-gray-500">Explainable AI models for infrastructure root cause.</p>
+                    </div>
+                    <div
+                        class="p-6 glass-card rounded-2xl border-pink-500/20 translate-y-8 transform hover:-rotate-2 transition-transform">
+                        <h4 class="font-bold text-white mb-2">Security</h4>
+                        <p class="text-xs text-gray-500">Zero-trust architecture for AI model pipelines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Abstract Background Shape -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-[150px] -z-10">
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-16 text-center" data-aos="fade-up">Professional Recognition</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex gap-1 mb-4 text-secondary">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6">"Sumana's ability to automate complex reporting workflows in
+                        Power BI saved our team over 20 hours a week."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/20"></div>
+                        <div>
+                            <h5 class="text-sm font-bold text-white">Operations Manager</h5>
+                            <p class="text-[10px] text-gray-500">Optum (Client)</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex gap-1 mb-4 text-secondary">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6">"Exceptional NOC monitoring and rapid incident coordination.
+                        One of our most reliable assets in the Hyderabad hub."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-secondary/20"></div>
+                        <div>
+                            <h5 class="text-sm font-bold text-white">Lead NOC Architect</h5>
+                            <p class="text-[10px] text-gray-500">Wipro Limited</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex gap-1 mb-4 text-secondary">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6">"Proactive approach to CMDB health and data accuracy. Truly
+                        understands the power of operational analytics."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500/20"></div>
+                        <div>
+                            <h5 class="text-sm font-bold text-white">IT Service Owner</h5>
+                            <p class="text-[10px] text-gray-500">Infrastructure Ops</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-16 px-6 border-t border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-16">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-extrabold mb-6">Let's connect.</h2>
+                    <p class="text-gray-400 text-lg mb-12 leading-relaxed">
+                        Interested in exploring strategic opportunities in AI and operational leadership.
+                        Consider this an open door. I’d love to hear your story.
+                    </p>
+                    <div class="space-y-6">
+                        <!-- Email -->
+                        <a href="mailto:Sumanasreereddy999@gmail.com" class="flex items-center gap-4 group w-fit">
+                            <div
+                                class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+                            </div>
+                            <span
+                                class="text-sm font-medium group-hover:text-primary transition-colors">Sumanasreereddy999@gmail.com</span>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/rikkala-sumana-sree-reddy-740b2b3a7" target="_blank"
+                            class="flex items-center gap-4 group w-fit">
+                            <div
+                                class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                                <i class="fa-brands fa-linkedin text-xl text-primary"></i>
+                            </div>
+                            <span class="text-sm font-medium group-hover:text-primary transition-colors">LinkedIn
+                                Profile</span>
+                        </a>
+                        <!-- GitHub -->
+                        <a href="https://github.com/RikkalaSumanaSree" target="_blank"
+                            class="flex items-center gap-4 group w-fit">
+                            <div
+                                class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                                <i class="fa-brands fa-github text-xl text-primary"></i>
+                            </div>
+                            <span class="text-sm font-medium group-hover:text-primary transition-colors">GitHub
+                                Profile</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="glass-card p-8 md:p-10 rounded-[2rem]" data-aos="fade-left">
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                        <input type="hidden" name="access_key" value="b96ee7d1-56b6-4cd9-a6cb-1536d3fb9ab6">
+                        <!-- Optional: Custom Subject -->
+                        <input type="hidden" name="from_name" value="Portfolio Contact">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                        <div id="form-success"
+                            class="hidden bg-green-500/10 border border-green-500/20 text-green-500 p-4 rounded-xl text-sm font-bold text-center animate-bounce">
+                            Message Sent Successfully! I'll get back to you shortly.
+                        </div>
+                        <div id="form-error"
+                            class="hidden bg-red-500/10 border border-red-500/20 text-red-500 p-4 rounded-xl text-sm font-bold text-center">
+                            Something went wrong. Please try again.
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Full
+                                    Name</label>
+                                <input type="text" name="name" placeholder="John Doe" required
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Email
+                                    Address</label>
+                                <input type="email" name="email" placeholder="john@example.com" required
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Subject</label>
+                            <input type="text" name="subject" placeholder="e.g. IT Operations Inquiry" required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Message</label>
+                            <textarea name="message" rows="3" placeholder="How can I help you?" required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/80 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+                <p>© 2026 Rikkala Sumana Sree Reddy. Optimized for precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"
+        class="fixed bottom-8 right-8 z-[70] glass p-4 rounded-full text-primary opacity-0 translate-y-10 transition-all hover:bg-primary hover:text-white group">
+        <i data-lucide="arrow-up" class="w-6 h-6 group-hover:-translate-y-1 transition-transform"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('active');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        if (menuToggle) menuToggle.addEventListener('click', toggleMenu);
+        if (menuClose) menuClose.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.classList.remove('overflow-hidden');
+            });
+        });
+
+        // Back to Top Logic
+        const btt = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                btt.classList.remove('opacity-0', 'translate-y-10');
+                btt.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                btt.classList.add('opacity-0', 'translate-y-10');
+                btt.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+        btt.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // NOC Clock Logic
+        function updateNOCClock() {
+            const now = new Date();
+            const timeStr = `NOC Clock: ${now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+            const clockEl = document.getElementById('noc-clock');
+            const clockRepeatEl = document.getElementById('noc-clock-repeat');
+            if (clockEl) clockEl.innerText = timeStr;
+            if (clockRepeatEl) clockRepeatEl.innerText = timeStr;
+        }
+        setInterval(updateNOCClock, 1000);
+        updateNOCClock();
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const form = this;
+                const successMsg = document.getElementById('form-success');
+                const errorMsg = document.getElementById('form-error');
+                const submitBtn = form.querySelector('button[type="submit"]');
+
+                submitBtn.innerText = "Sending...";
+                submitBtn.disabled = true;
+
+                const formData = new FormData(form);
+                const object = Object.fromEntries(formData);
+                const json = JSON.stringify(object);
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                })
+                    .then(async (response) => {
+                        let json = await response.json();
+                        if (response.status == 200) {
+                            form.reset();
+                            successMsg.classList.remove('hidden');
+                            errorMsg.classList.add('hidden');
+                            setTimeout(() => successMsg.classList.add('hidden'), 5000);
+                        } else {
+                            console.log(response);
+                            errorMsg.innerText = json.message;
+                            errorMsg.classList.remove('hidden');
+                        }
+                    })
+                    .catch(error => {
+                        console.log(error);
+                        errorMsg.classList.remove('hidden');
+                    })
+                    .then(() => {
+                        submitBtn.innerText = "Send Message";
+                        submitBtn.disabled = false;
+                    });
+            });
+        }
+
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+
+        // Smooth Scroll Logic
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Project Toggle Logic & Chart Initialization
+        let chartInstance = null;
+        function toggleProjectPreview() {
+            const image = document.getElementById('project-image');
+            const chartDiv = document.getElementById('project-chart');
+            const btnText = document.querySelector('#toggle-btn span');
+            const btnIcon = document.querySelector('#toggle-btn i');
+
+            if (chartDiv.classList.contains('hidden')) {
+                image.classList.add('hidden');
+                chartDiv.classList.remove('hidden');
+                btnText.innerText = "Show Static Preview";
+                lucide.createIcons(); // Refresh icons if needed
+
+                if (!chartInstance) {
+                    initChart();
+                }
+            } else {
+                image.classList.remove('hidden');
+                chartDiv.classList.add('hidden');
+                btnText.innerText = "Live Preview";
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('operationsChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:59'],
+                    datasets: [{
+                        label: 'Alert Volume',
+                        data: [12, 19, 3, 5, 2, 3, 9],
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'SLA Compliance (%)',
+                        data: [100, 99.5, 100, 98.2, 100, 100, 100],
+                        borderColor: '#22d3ee',
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#9ca3af', font: { family: 'Inter' } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#6b7280' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#6b7280' }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
